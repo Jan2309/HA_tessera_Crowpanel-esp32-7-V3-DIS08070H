@@ -1,0 +1,123 @@
+# ESP Screens - Elecrow CrowPanel Basic 7.0" (DIS08070H, PCB V3.0), 800 x 480, EXPERIMENTAL.
+# ESP32-S3-WROOM-1-N4R8: 4 MB flash, 8 MB octal PSRAM, RGB display, GT911 touch, PWM backlight on GPIO2.
+# Modelled on boards/waveshare-esp32s3-7.yaml: same glass size and density, so the same grid. The panel, touch and
+# backlight stay in this file, as docs/ADDING_A_BOARD.md has it for a board without a family file of its own.
+# Not compiled and not run on a panel by me. Only PCB V3.0: V2.x panels use other display settings.
+# Not the CrowPanel Advance 7 (DIS02170A), which is other hardware.
+#
+# Hardware notes (devices.esphome.io PR #1494, HA community, the wishlist entry for this board):
+#  - The PCA9557 expander (I2C 0x18) holds the GT911 reset and interrupt lines: do NOT touch it.
+#  - GPIO19/20 are the I2C bus of the GT911 and also the USB-Serial-JTAG pads. The pads must be released before I2C
+#    starts (crowpanel7-override.yaml, usb_disable.h). The USB-UART bridge stays the log port and flashing port.
+#  - The GT911 answers at 0x5D on most units and at 0x14 on some (GPIO38 strap at power-on).
+packages:
+  # The chip, its memory and the ESP-IDF setting an RGB panel needs (hardware/esp32s3-rgb.yaml).
+  chip: !include ../hardware/esp32s3-rgb.yaml
+  # 4 MB flash: the wide update slots (2,031,616 bytes each instead of 1,835,008) and the flash_layout component.
+  # The screen's own YAML needs `ota: allow_partition_access: true`, which ESP Screen Manager writes.
+  flash: !include ../hardware/flash-4mb.yaml
+  look: !include ../looks/standard.yaml
+  large_title: !include ../features/large-title.yaml
+  touch: !include ../features/capacitive-touch.yaml
+  # A PWM backlight dims and goes dark, so there is no backlight-always-on here (the Waveshare needs it because its
+  # backlight is one line on an expander). No standby-key: this board's BOOT key (GPIO0) is the panel's pixel clock.
+  backlight: !include ../features/backlight.yaml
+  camera: !include ../features/camera.yaml
+  self_test: !include ../features/self-test.yaml
+
+substitutions:
+  # The key of this board file; the firmware reports it so ESP Screens knows what board a screen is.
+  BOARD_ID: "crowpanel7"
+  DEVICE_NAME: "crowpanel7-new"
+  DEVICE_FRIENDLY_NAME: "My CrowPanel 7"
+
+  # The glass: 800 x 480 over 7 inches, 933 diagonal pixels, the same density as the Waveshare 7".
+  PANEL_W: "800"
+  PANEL_H: "480"
+  DISPLAY_DPI: "133.27890045360687"
+  GRID_COLS: "4"
+  GRID_ROWS: "4"
+  GRID_COLS_PORTRAIT: "2"
+  GRID_ROWS_PORTRAIT: "7"
+  # Same 8 MB PSRAM as the Waveshare 7". Lower these first if a layout runs out of memory.
+  SCREEN_MAX_TILES: "128"
+  SCREEN_MAX_PAGES: "24"
+  SCREEN_MAX_BAR_ITEMS: "12"
+  # An eighth of the screen, as on the Waveshare 7" (8 % to 18 % are all one eighth, docs/ADDING_A_BOARD.md). A quarter
+  # (25 %) ran out of memory on this board. Read sensor.<screen>_heap_free after the first boot: under 40 KB is too little.
+  LVGL_BUFFER_SIZE: "12%"
+  FONT_ICON_HOME_SIZE: "26"
+  # If the firmware does not fit the 4 MB app slot: text fonts with 1 bit a pixel (core default 4), as the wishlist
+  # author reports for his New music build. Uncomment only then, the letters get hard edges.
+  # FONT_TEXT_BPP: 1
+
+# ============================================================
+# The board's hardware. No need to edit below this line.
+# ============================================================
+
+esp32:
+  # N4R8 = 4 MB flash. flash_size: 16MB is a boot loop without a log.
+  flash_size: 4MB
+
+esphome:
+  platformio_options:
+    board_build.esp-idf.memory_type: qio_opi
+    board_build.flash_mode: dio
+
+# The log goes over the board's USB-UART bridge. The chip's own USB (USB_SERIAL_JTAG, which the Waveshare boards log
+# over) has its pads released for the I2C bus here, so it must not be the log port.
+logger:
+  tx_buffer_size: 2048
+  hardware_uart: UART0
+
+# The GT911's bus (GPIO19/20, shared with the USB-Serial-JTAG pads).
+i2c:
+  - id: touch_bus
+    sda: GPIO19
+    scl: GPIO20
+    scan: false          # a scan breaks the GT911
+    # 50 kHz: the value reported working with Tessera on a V3.0 panel (wishlist: Add Elecrow CrowPanel Basic 7-inch).
+    frequency: 50kHz
+
+touchscreen:
+  - platform: gt911
+    id: ts_touch
+    i2c_id: touch_bus
+    display: my_display
+    address: 0x5D        # some units come up at 0x14: then set 0x14 (Override YAML)
+    update_interval: 50ms
+    # No interrupt_pin, no reset_pin and no calibration block: all three break the GT911 on this board.
+
+output:
+  - platform: ledc
+    pin: GPIO2
+    id: gpio_backlight_pwm
+    frequency: 1220Hz
+
+display:
+  - platform: mipi_rgb
+    model: RPI
+    id: my_display
+    dimensions:
+      width: ${PANEL_W}
+      height: ${PANEL_H}
+    invert_colors: true
+    de_pin: GPIO41
+    hsync_pin: GPIO39
+    vsync_pin: GPIO40
+    pclk_pin: GPIO0
+    pclk_frequency: 15MHz
+    pclk_inverted: true
+    hsync_front_porch: 40
+    hsync_pulse_width: 48
+    hsync_back_porch: 13
+    vsync_front_porch: 1
+    vsync_pulse_width: 31
+    vsync_back_porch: 13
+    data_pins:
+      red: [GPIO14, GPIO21, GPIO47, GPIO48, GPIO45]
+      green: [GPIO9, GPIO46, GPIO3, GPIO8, GPIO16, GPIO1]
+      blue: [GPIO15, GPIO7, GPIO6, GPIO5, GPIO4]
+    color_order: RGB
+    auto_clear_enabled: false
+    update_interval: never
