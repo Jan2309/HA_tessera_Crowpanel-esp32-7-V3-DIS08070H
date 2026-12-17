@@ -458,7 +458,7 @@ export const SMALL_FLASH = { image: 1_949_619, slot: 2_031_616, ceiling: 0.97 };
 // What the first plugin on a screen costs beyond its own code: the plugin host of smart_display and what it pulls in,
 // about 34 KB on the CYD of 0.4.99 (#440). A screen that runs a plugin has it in its image already.
 export const PLUGIN_HOST_KB = 34;
-const SMALL_FLASH_BOARDS = ["cyd", "cyd9342", "hosyond40"];
+const SMALL_FLASH_BOARDS = ["cyd", "cyd9342", "hosyond40", "crowpanel7"];
 const imageOf = (screen: Screen) => screen.firmware_image
   || (screen.board && SMALL_FLASH_BOARDS.includes(screen.board) ? { size: SMALL_FLASH.image, slot: SMALL_FLASH.slot } : null);
 // Only a slot this full is worth a meter: on 8 MB and more a plugin of a few hundred KB fits without a thought.

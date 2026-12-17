@@ -20,6 +20,15 @@
       ]
     },
     {
+      "key": "crowpanel7",
+      "dpi": 133,
+      "look": "compact",
+      "tier": "lite",
+      "boards": [
+        "crowpanel7"
+      ]
+    },
+    {
       "key": "waveshare7",
       "dpi": 133,
       "look": "standard",
@@ -211,7 +220,7 @@
       ]
     }
   ],
-  "plugin_abi": "e0c83d545fac6dad",
+  "plugin_abi": "6a8aaf860f60f3b0",
   "most": {
     "pages": 24,
     "tiles": 256

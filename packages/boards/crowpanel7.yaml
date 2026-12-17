@@ -16,7 +16,7 @@ packages:
   # 4 MB flash: the wide update slots (2,031,616 bytes each instead of 1,835,008) and the flash_layout component.
   # The screen's own YAML needs `ota: allow_partition_access: true`, which ESP Screen Manager writes.
   flash: !include ../hardware/flash-4mb.yaml
-  look: !include ../looks/standard.yaml
+  look: !include ../looks/compact.yaml
   large_title: !include ../features/large-title.yaml
   touch: !include ../features/capacitive-touch.yaml
   # A PWM backlight dims and goes dark, so there is no backlight-always-on here (the Waveshare needs it because its
@@ -85,7 +85,7 @@ touchscreen:
     i2c_id: touch_bus
     display: my_display
     address: 0x5D        # some units come up at 0x14: then set 0x14 (Override YAML)
-    update_interval: 50ms
+    update_interval: 20ms
     # No interrupt_pin, no reset_pin and no calibration block: all three break the GT911 on this board.
 
 output:

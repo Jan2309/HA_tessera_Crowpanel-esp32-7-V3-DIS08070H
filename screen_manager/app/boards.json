@@ -194,8 +194,8 @@
  },
  "checkout/crowpanel7.yaml": {
   "alert": {
-   "line": 19,
-   "title_line": 25
+   "line": 15,
+   "title_line": 20
   },
   "battery": false,
   "board": "crowpanel7",
@@ -205,8 +205,8 @@
     480
    ],
    "thumb": [
-    304,
-    171
+    363,
+    204
    ]
   },
   "can_standby": true,
@@ -230,23 +230,23 @@
   "features": [],
   "firmware": "0.77.0",
   "fonts": {
-   "headline": 21,
-   "icon": 33,
+   "headline": 17,
+   "icon": 26,
    "icon_home": 26,
-   "icon_mini": 20,
-   "label": 14,
-   "large_title": 42,
-   "setpoint": 50,
-   "sublabel": 13,
-   "sublabel_big": 16,
-   "watch_icon": 14,
-   "watch_value": 30
+   "icon_mini": 17,
+   "label": 10,
+   "large_title": 50,
+   "setpoint": 37,
+   "sublabel": 10,
+   "sublabel_big": 13,
+   "watch_icon": 11,
+   "watch_value": 21
   },
   "height": 480,
   "hotspot": false,
-  "icon_bpp": 4,
+  "icon_bpp": 2,
   "inks": 0,
-  "look": "standard",
+  "look": "compact",
   "max_bar_items": 12,
   "max_pages": 24,
   "max_tiles": 128,
@@ -259,14 +259,14 @@
       480
      ],
      "thumb": [
-      304,
-      171
+      363,
+      204
      ]
     },
     "columns": 4,
     "height": 480,
     "max": [
-     6,
+     8,
      8
     ],
     "min": [
@@ -284,14 +284,14 @@
       800
      ],
      "thumb": [
-      304,
-      171
+      253,
+      142
      ]
     },
     "columns": 2,
     "height": 800,
     "max": [
-     4,
+     5,
      8
     ],
     "min": [
@@ -328,20 +328,20 @@
   ],
   "rows": 4,
   "section": {
-   "band": 31,
+   "band": 20,
    "ink_top": 3,
-   "line": 16,
-   "title_top": 15
+   "line": 12,
+   "title_top": 8
   },
   "spacing": {
-   "circle": 42,
-   "gap": 9,
-   "gap_y": 9,
-   "margin": 13,
-   "page_bar": 37,
+   "circle": 34,
+   "gap": 6,
+   "gap_y": 4,
+   "margin": 8,
+   "page_bar": 34,
    "radius": 17,
-   "tile_pad": 9,
-   "top": 43
+   "tile_pad": 7,
+   "top": 35
   },
   "tier": "lite",
   "wide_slots": true,
@@ -6168,8 +6168,8 @@
  },
  "crowpanel7": {
   "alert": {
-   "line": 19,
-   "title_line": 25
+   "line": 15,
+   "title_line": 20
   },
   "battery": false,
   "board": "crowpanel7",
@@ -6179,8 +6179,8 @@
     480
    ],
    "thumb": [
-    304,
-    171
+    363,
+    204
    ]
   },
   "can_standby": true,
@@ -6204,23 +6204,23 @@
   "features": [],
   "firmware": "0.77.0",
   "fonts": {
-   "headline": 21,
-   "icon": 33,
+   "headline": 17,
+   "icon": 26,
    "icon_home": 26,
-   "icon_mini": 20,
-   "label": 14,
-   "large_title": 42,
-   "setpoint": 50,
-   "sublabel": 13,
-   "sublabel_big": 16,
-   "watch_icon": 14,
-   "watch_value": 30
+   "icon_mini": 17,
+   "label": 10,
+   "large_title": 50,
+   "setpoint": 37,
+   "sublabel": 10,
+   "sublabel_big": 13,
+   "watch_icon": 11,
+   "watch_value": 21
   },
   "height": 480,
   "hotspot": false,
-  "icon_bpp": 4,
+  "icon_bpp": 2,
   "inks": 0,
-  "look": "standard",
+  "look": "compact",
   "max_bar_items": 12,
   "max_pages": 24,
   "max_tiles": 128,
@@ -6233,14 +6233,14 @@
       480
      ],
      "thumb": [
-      304,
-      171
+      363,
+      204
      ]
     },
     "columns": 4,
     "height": 480,
     "max": [
-     6,
+     8,
      8
     ],
     "min": [
@@ -6258,14 +6258,14 @@
       800
      ],
      "thumb": [
-      304,
-      171
+      253,
+      142
      ]
     },
     "columns": 2,
     "height": 800,
     "max": [
-     4,
+     5,
      8
     ],
     "min": [
@@ -6302,20 +6302,20 @@
   ],
   "rows": 4,
   "section": {
-   "band": 31,
+   "band": 20,
    "ink_top": 3,
-   "line": 16,
-   "title_top": 15
+   "line": 12,
+   "title_top": 8
   },
   "spacing": {
-   "circle": 42,
-   "gap": 9,
-   "gap_y": 9,
-   "margin": 13,
-   "page_bar": 37,
+   "circle": 34,
+   "gap": 6,
+   "gap_y": 4,
+   "margin": 8,
+   "page_bar": 34,
    "radius": 17,
-   "tile_pad": 9,
-   "top": 43
+   "tile_pad": 7,
+   "top": 35
   },
   "tier": "lite",
   "wide_slots": true,
@@ -8683,8 +8683,8 @@
  },
  "packages/crowpanel7.yaml": {
   "alert": {
-   "line": 19,
-   "title_line": 25
+   "line": 15,
+   "title_line": 20
   },
   "battery": false,
   "board": "crowpanel7",
@@ -8694,8 +8694,8 @@
     480
    ],
    "thumb": [
-    304,
-    171
+    363,
+    204
    ]
   },
   "can_standby": true,
@@ -8719,23 +8719,23 @@
   "features": [],
   "firmware": "0.77.0",
   "fonts": {
-   "headline": 21,
-   "icon": 33,
+   "headline": 17,
+   "icon": 26,
    "icon_home": 26,
-   "icon_mini": 20,
-   "label": 14,
-   "large_title": 42,
-   "setpoint": 50,
-   "sublabel": 13,
-   "sublabel_big": 16,
-   "watch_icon": 14,
-   "watch_value": 30
+   "icon_mini": 17,
+   "label": 10,
+   "large_title": 50,
+   "setpoint": 37,
+   "sublabel": 10,
+   "sublabel_big": 13,
+   "watch_icon": 11,
+   "watch_value": 21
   },
   "height": 480,
   "hotspot": false,
-  "icon_bpp": 4,
+  "icon_bpp": 2,
   "inks": 0,
-  "look": "standard",
+  "look": "compact",
   "max_bar_items": 12,
   "max_pages": 24,
   "max_tiles": 128,
@@ -8748,14 +8748,14 @@
       480
      ],
      "thumb": [
-      304,
-      171
+      363,
+      204
      ]
     },
     "columns": 4,
     "height": 480,
     "max": [
-     6,
+     8,
      8
     ],
     "min": [
@@ -8773,14 +8773,14 @@
       800
      ],
      "thumb": [
-      304,
-      171
+      253,
+      142
      ]
     },
     "columns": 2,
     "height": 800,
     "max": [
-     4,
+     5,
      8
     ],
     "min": [
@@ -8817,20 +8817,20 @@
   ],
   "rows": 4,
   "section": {
-   "band": 31,
+   "band": 20,
    "ink_top": 3,
-   "line": 16,
-   "title_top": 15
+   "line": 12,
+   "title_top": 8
   },
   "spacing": {
-   "circle": 42,
-   "gap": 9,
-   "gap_y": 9,
-   "margin": 13,
-   "page_bar": 37,
+   "circle": 34,
+   "gap": 6,
+   "gap_y": 4,
+   "margin": 8,
+   "page_bar": 34,
    "radius": 17,
-   "tile_pad": 9,
-   "top": 43
+   "tile_pad": 7,
+   "top": 35
   },
   "tier": "lite",
   "wide_slots": true,
