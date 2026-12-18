@@ -23,7 +23,7 @@ const stack = computed(() => groups.value.flatMap((g) => [...g.plugins, ...g.rem
 const changes = computed(() => count.value !== adds.value);
 const kb = (value: number) => editorNumber(value);
 // A 4 MB screen's slot: what is set aside together has to fit under the line, not each plugin alone.
-const small = (screen: Screen) => Boolean(screen.firmware_image ? screen.firmware_image.slot <= 2_100_000 : ["cyd", "cyd9342", "hosyond40"].includes(screen.board || ""));
+const small = (screen: Screen) => Boolean(screen.firmware_image ? screen.firmware_image.slot <= 2_100_000 : ["cyd", "cyd9342", "hosyond40", "crowpanel7"].includes(screen.board || ""));
 const over = (screen: Screen, list: Plugin[]) => small(screen) && plugins.setAsideKb(screen, list) > headroomKb(screen);
 const unready = (screen: Screen, plugin: Plugin) => !plugins.setupReady(plugin, [screen]);
 // What comes along counts for trust as well: one yes for everything that goes on.
