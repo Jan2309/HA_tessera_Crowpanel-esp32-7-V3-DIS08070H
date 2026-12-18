@@ -27,6 +27,12 @@ namespace tone = theme::scene;
 constexpr uint32_t FRAME = 33, LOOK = 500;                // ms: a step, and a look whether something is seen again
 constexpr uint32_t TURNED = 150;                          // ms after a page turn that are the page's own, should another follow
 constexpr uint32_t FALLING[] = {33, 66, 130}, DRIFTING[] = {80, 160, 400};  // by what the governor leaves the background
+// Pixels of a sky up to which every one is worked out, above that two by two.
+#ifdef USE_ESP32_VARIANT_ESP32S3
+constexpr int FINE = 120000;
+#else
+constexpr int FINE = 260000;
+#endif
 
 struct Word {
   std::string text;
@@ -77,6 +83,7 @@ struct View {
 };
 static std::vector<View *> views;
 static lv_timer_t *clock = nullptr;
+static uint32_t sky_due = 0;  // when the skies LVGL draws take their next step, all at once
 static sky_glass::Painter painter;  // the sky under a screensaver, on a board whose engine can
 Laid laid;
 static weather_sky::Clouds clouds;
@@ -302,6 +309,11 @@ static void tick(lv_timer_t *timer) {
   const uint32_t busy = captured_slider ? 120 : turned < TURNED ? TURNED - turned : 0;
   // The clouds, once for all skies, in pieces between the frames; before any of them is seen.
   if (sky_comes && !clouds.whole()) { clouds.make(4); want(FRAME); }
+  // The skies LVGL draws step together, and all of them take no more than half of the time.
+  const uint32_t now = esphome::millis();
+  const int32_t left = int32_t(sky_due - now);
+  uint32_t spent = 0, pause = 0;
+  for (auto *v : views) if (v->sky && v->stepped && !v->began && seen(*v)) spent += v->cost;
   for (auto *v : views) {
     if (!seen(*v)) {
       if (!v->sky) { if (!v->motion.rests()) { v->motion.stand(); stage(*v); lv_obj_invalidate(v->obj); } }
@@ -318,12 +330,13 @@ static void tick(lv_timer_t *timer) {
       if (passed < least) { want(least - passed); continue; }
       ++laid.pictures; laid.us += painter.last;
     }
-    const uint32_t cost = v->cost * 2 / 1000;
+    if (v->sky && v->stepped && !v->began && clouds.whole() && left > 0) { want(left); continue; }
     if (!advance(*v)) { if (v->sky && v->air) want(LOOK); continue; }  // a still sky is looked at for its hour alone
     if (v->began) { want(5); continue; }
-    // A large sky takes what is left of the time: never more than half of it goes into the picture.
-    want(!v->sky || !clouds.whole() ? FRAME : std::max(cost, rhythm));
+    if (!v->sky || !clouds.whole()) { want(FRAME); continue; }
+    pause = std::max(spent * 2 / 1000, pause ? std::min(pause, rhythm) : rhythm);
   }
+  if (pause) { sky_due = now + pause; want(pause); }
   if (next) lv_timer_set_period(timer, next);
   else { lv_timer_delete(timer); clock = nullptr; }
 }
@@ -514,8 +527,8 @@ static void fill_spec(View &v, int width, int height, weather_sky::Spec::Words w
     v.air = std::make_unique<Weather>();
     v.air->scene.drift = std::fmod(esphome::millis() * 0.000055f, float(weather_sky::Clouds::AROUND));
   }
-  if (!v.air->scene.build({width / each, height / each, tone::DROP, tone::BRIGHT, tone::STAR, tone::SPARK, words, each})) v.air.reset();
-  else if (screen_motion::rests()) clouds.make(weather_sky::Clouds::H);
+  if (!v.air->scene.build({width / each, height / each, tone::DROP, tone::BRIGHT, tone::STAR, tone::SPARK, words, each, FINE})) v.air.reset();
+  else if (screen_motion::rests()) clouds.make(weather_sky::Clouds::STEPS);
 }
 
 void render(Widgets &w, const Tile &t, const std::string &value, int content_w, int content_h) {
