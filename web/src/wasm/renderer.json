@@ -20,6 +20,15 @@
       ]
     },
     {
+      "key": "crowpanel7",
+      "dpi": 133,
+      "look": "compact",
+      "tier": "lite",
+      "boards": [
+        "crowpanel7"
+      ]
+    },
+    {
       "key": "waveshare7",
       "dpi": 133,
       "look": "standard",
