@@ -42,6 +42,9 @@ substitutions:
   GRID_ROWS: "4"
   GRID_COLS_PORTRAIT: "2"
   GRID_ROWS_PORTRAIT: "7"
+  # Standing up, the compact look would allow five columns here: too narrow for wide cards (web/wasm/test_controls_drawn.mjs).
+  # Four keeps a cell at about 20 mm, the smallest the standard look allows.
+  GRID_MAX_COLUMNS_PORTRAIT: "4"
   # Same 8 MB PSRAM as the Waveshare 7". Lower these first if a layout runs out of memory.
   SCREEN_MAX_TILES: "128"
   SCREEN_MAX_PAGES: "24"
