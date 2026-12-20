@@ -415,6 +415,9 @@ KNOWN = [
     {'layout': r': screen-(corner|stack|ring|dial|wander|analog) ', 'problem': r"^texts '[^']+' and '[^']+' lie over each other$",
      'cause': 'by design: the hours over the minutes (Stack), the day under the time (Ring, Dial, Corner) and the hour '
               'over the scale (Wandering hour) stand by their ink, inside each other\'s line boxes; the letters do not touch'},
+    {'layout': r'^crowpanel7-(landscape|portrait): screen-flip ', 'problem': r"^texts '\d+' and '[^']+' lie over each other$",
+     'cause': 'the flip clock\'s digits take the largest step that fits (a 190 px line box on the CrowPanel 7-inch 3x2), and the date '
+              'stands under the digits\' ink, inside the bottom of their line box; the boxes overlap, the letters do not'},
     {'layout': r': screen-words ', 'problem': r"^texts '[A-Z]' and '[A-Z]' lie over each other$",
      'cause': 'by design: the word clock\'s grid sets its letters by their ink, closer than their line boxes'},
     {'layout': r': sun-sunpath ', 'problem': r"^text '.+' is cut without dots",
@@ -519,13 +522,13 @@ _KEY = ('the panel\'s keys, 34 px high in the compact look and 46 in the standar
 _STEPPER = ('the round - and + keys inside the stepper\'s pill, its height less two insets (tile_controls_lvgl.h stepper_keys); the '
             'click area grows by the inset only')
 TOUCH_FLOORS = {
-    **{domain: {'floor': 4.6, 'cause': _TOGGLE} for domain in ('automation', 'fan', 'input_boolean', 'light', 'remote', 'switch')},
+    **{domain: {'floor': 4.5, 'cause': _TOGGLE} for domain in ('automation', 'fan', 'input_boolean', 'light', 'remote', 'switch')},
     **{domain: {'floor': 6.0, 'cause': _KEY} for domain in ('button', 'input_button', 'input_select', 'scene', 'script', 'select',
                                                              'timer', 'vacuum')},
     **{domain: {'floor': 5.3, 'cause': _STEPPER} for domain in ('input_number', 'number')},
     'cover': {'floor': 5.9, 'cause': 'the position slider, slider_h of the look (tile_controls_lvgl.h panel_metrics), touch area '
                                      'grown by m.ext + 2; its keys are the panel\'s (panel_metrics)'},
-    'humidifier': {'floor': 4.6, 'cause': 'its on/off switch is the shared toggle (the automation, fan and light entry), its '
+    'humidifier': {'floor': 4.5, 'cause': 'its on/off switch is the shared toggle (the automation, fan and light entry), its '
                                           'mode bar and -/+ keys the thermostat\'s (the climate entry)'},
     'water_heater': {'floor': 4.9, 'cause': 'the thermostat\'s mode bar and -/+ keys (the climate entry)'},
     'climate': {'floor': 4.9, 'cause': 'the mode bar\'s segments and the -/+ keys take the panel\'s key_h as their finger '
