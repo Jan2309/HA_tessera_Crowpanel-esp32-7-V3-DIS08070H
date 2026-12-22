@@ -335,3 +335,6 @@ crowpanel7:
   name: CrowPanel
   model: Basic 7.0 DIS08070H V3.0
   status: experimental
+  # Elecrow's CrowPanel Basic 7-inch (DIS08070H), PCB V3.0 only, from the wishlist entry by adityapattiyeri and run on a
+  # V3.0 panel (docs/CROWPANEL7.md). Not the CrowPanel Advance 7 (DIS02170A). 4 MB of flash: the wide update slots, the
+  # compact look, 1-bit text and no camera or large title.

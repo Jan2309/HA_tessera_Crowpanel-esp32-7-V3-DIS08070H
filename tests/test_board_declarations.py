@@ -42,7 +42,6 @@ STILL_HELD = {
         'guition-jc8012p4a1-v2', 'guition-jc8012p4a1-v3', 'guition-jc8012p4a1', 'reterminald1001', 'tab5',
         'waveshare-esp32s3-4v4', 'waveshare-esp32s3-7b', 'waveshare101', 'waveshare101-v3', 'waveshare43c', 'wavesharep4', 'wavesharep47',
         'wavesharep47b',
-        'crowpanel7',
     ),
     'globals': ('reterminald1001',),
     'i2c': (

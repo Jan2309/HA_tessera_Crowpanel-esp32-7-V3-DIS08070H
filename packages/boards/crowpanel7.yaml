@@ -2,13 +2,14 @@
 # ESP32-S3-WROOM-1-N4R8: 4 MB flash, 8 MB octal PSRAM, RGB display, GT911 touch, PWM backlight on GPIO2.
 # Modelled on boards/waveshare-esp32s3-7.yaml: same glass size and density, so the same grid. The panel, touch and
 # backlight stay in this file, as docs/ADDING_A_BOARD.md has it for a board without a family file of its own.
-# Not compiled and not run on a panel by me. Only PCB V3.0: V2.x panels use other display settings.
-# Not the CrowPanel Advance 7 (DIS02170A), which is other hardware.
+# Only PCB V3.0: V2.x panels use other display settings. Not the CrowPanel Advance 7 (DIS02170A), which is other hardware.
+# Run on one V3.0 panel: picture and colours, touch, brightness, lying down and standing up, and an update over Wi-Fi
+# (docs/CROWPANEL7.md says what was checked and what was not).
 #
 # Hardware notes (devices.esphome.io PR #1494, HA community, the wishlist entry for this board):
 #  - The PCA9557 expander (I2C 0x18) holds the GT911 reset and interrupt lines: do NOT touch it.
-#  - GPIO19/20 are the I2C bus of the GT911 and also the USB-Serial-JTAG pads. The pads must be released before I2C
-#    starts (crowpanel7-override.yaml, usb_disable.h). The USB-UART bridge stays the log port and flashing port.
+#  - GPIO19/20 are the I2C bus of the GT911 and also the USB-Serial-JTAG pads, which ESPHome warns about. The touch ran
+#    on a V3.0 panel with ESPHome 2026.11.1 without releasing the pads. The USB-UART bridge is the log and flashing port.
 #  - The GT911 answers at 0x5D on most units and at 0x14 on some (GPIO38 strap at power-on).
 packages:
   # The chip, its memory and the ESP-IDF setting an RGB panel needs (hardware/esp32s3-rgb.yaml).
@@ -30,6 +31,7 @@ packages:
 substitutions:
   # The key of this board file; the firmware reports it so ESP Screens knows what board a screen is.
   BOARD_ID: "crowpanel7"
+  # The bedside clock takes the display step, never digits of its own: about 40 KB of flash (hardware/flash-4mb.yaml).
   BEDSIDE_OWN_DIGITS: "0"
   DEVICE_NAME: "crowpanel7-new"
   DEVICE_FRIENDLY_NAME: "My CrowPanel 7"
@@ -53,9 +55,9 @@ substitutions:
   # (25 %) ran out of memory on this board. Read sensor.<screen>_heap_free after the first boot: under 40 KB is too little.
   LVGL_BUFFER_SIZE: "12%"
   FONT_ICON_HOME_SIZE: "26"
-  # If the firmware does not fit the 4 MB app slot: text fonts with 1 bit a pixel (core default 4), as the wishlist
-  # author reports for his New music build. Uncomment only then, the letters get hard edges.
-  # 1-bit text fonts to fit the 4 MB slot (core default 4): 2,385,248 B -> 2,068,224 B.
+  # Text fonts with 1 bit a pixel (core default 4) so that the firmware fits the 4 MB slot: 2,385,248 B -> 2,068,224 B.
+  # The letters have hard edges. With the camera, the large title and the bedside digits left out too, it takes about
+  # 90 % of the slot.
   FONT_TEXT_BPP: 1
 
 # ============================================================
@@ -66,13 +68,8 @@ esp32:
   # N4R8 = 4 MB flash. flash_size: 16MB is a boot loop without a log.
   flash_size: 4MB
 
-esphome:
-  platformio_options:
-    board_build.esp-idf.memory_type: qio_opi
-    board_build.flash_mode: dio
-
-# The log goes over the board's USB-UART bridge. The chip's own USB (USB_SERIAL_JTAG, which the Waveshare boards log
-# over) has its pads released for the I2C bus here, so it must not be the log port.
+# The log goes over the board's USB-UART bridge (UART0). The chip's own USB (USB_SERIAL_JTAG, which the Waveshare boards
+# log over) shares its pads with the touch bus here, so it is not the log port.
 logger:
   tx_buffer_size: 2048
   hardware_uart: UART0
