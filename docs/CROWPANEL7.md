@@ -4,10 +4,10 @@ This is the **Elecrow CrowPanel ESP32 Basic 7.0-inch HMI display** (SKU DIS08070
 panel with GT911 capacitive touch, an ESP32-S3-WROOM-1-N4R8 (4 MB flash, 8 MB octal PSRAM), a PWM backlight and a USB-UART
 port that serves as the log and flashing port.
 
-A V3.0 panel was checked for this board file: the picture and its colours, touch, brightness, lying down and standing up,
-and an update over Wi-Fi. About 100 KB of internal memory stayed free with a small layout. Standby, night mode, a long run
-with a full layout and a unit whose GT911 answers at 0x14 have not been checked yet (see "What to report while testing"
-below).
+A V3.0 panel was checked for this board file: the picture and its colours, touch, brightness, standby, night mode, lying
+down and standing up, an update over Wi-Fi and a run over a night. About 100 KB of internal memory stayed free with a
+small layout. A long run with a full layout and a unit whose GT911 answers at 0x14 have not been checked yet (see "What
+to report while testing" below).
 
 ## Which board
 

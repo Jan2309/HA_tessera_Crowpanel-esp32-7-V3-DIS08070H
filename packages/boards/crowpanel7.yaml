@@ -3,8 +3,8 @@
 # Modelled on boards/waveshare-esp32s3-7.yaml: same glass size and density, so the same grid. The panel, touch and
 # backlight stay in this file, as docs/ADDING_A_BOARD.md has it for a board without a family file of its own.
 # Only PCB V3.0: V2.x panels use other display settings. Not the CrowPanel Advance 7 (DIS02170A), which is other hardware.
-# Run on one V3.0 panel: picture and colours, touch, brightness, lying down and standing up, and an update over Wi-Fi
-# (docs/CROWPANEL7.md says what was checked and what was not).
+# Run on one V3.0 panel: picture and colours, touch, brightness, standby, night mode, lying down and standing up, an update
+# over Wi-Fi and a run over a night (docs/CROWPANEL7.md says what was checked and what was not).
 #
 # Hardware notes (devices.esphome.io PR #1494, HA community, the wishlist entry for this board):
 #  - The PCA9557 expander (I2C 0x18) holds the GT911 reset and interrupt lines: do NOT touch it.
